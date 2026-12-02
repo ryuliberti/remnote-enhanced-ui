@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "enhanced_ui",
+  "name": "Enhanced UI",
+  "author": "Ryu Liberti",
+  "repoUrl": "https://github.com/ryuliberti/remnote-enhanced-ui",
+  "enableOnMobile": false,
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "theme": ["dark"],
+  "description": "A sleek dark frosted-glass theme with floating cards, tactile micro-interactions, and 60 FPS performance across editor, flashcards, and AI Tutor.",
+  "requestNative": false,
+  "requiredScopes": []
+}
