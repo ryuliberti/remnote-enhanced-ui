@@ -1,5 +1,5 @@
 /* =========================================================
-   Enhanced UI — Dark Frosted Glass Theme for RemNote (v1.0.0)
+   Enhanced UI — Dark Frosted Glass Theme for RemNote (v1.0.1)
    ========================================================= */
 
 /* =========================================================
@@ -486,6 +486,8 @@ body,
 [data-test="Beautiful Queue Page"] .rn-queue.queue-beautiful-box :is(.overflow-y-auto, .overflow-auto):not(.queue-beautiful-scroll-surface),
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer),
 [data-cy="omnibar"] #search-results__list,
+[data-cy="omnibar"] .overflow-y-auto,
+[data-test="Exam Scheduler Config"] .overflow-y-auto,
 .rn-all-notes__table-body,
 .rn-all-notes .overflow-y-auto,
 .rn-ai-chat-container > .scrollbar-thin,
@@ -520,6 +522,8 @@ body,
 /* Grupo B: 10px compactos com borda interna de 3px */
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer)::-webkit-scrollbar,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar,
 .rn-all-notes__table-body::-webkit-scrollbar,
 .rn-all-notes .overflow-y-auto::-webkit-scrollbar,
 .rn-popup:has(#SearchPopup)::-webkit-scrollbar,
@@ -535,6 +539,8 @@ body,
 
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer)::-webkit-scrollbar-track,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar-track,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-track,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar-track,
 .rn-all-notes__table-body::-webkit-scrollbar-track,
 .rn-all-notes .overflow-y-auto::-webkit-scrollbar-track,
 .rn-popup:has(#SearchPopup)::-webkit-scrollbar-track,
@@ -546,6 +552,8 @@ body,
 
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer)::-webkit-scrollbar-thumb,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar-thumb,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-thumb,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar-thumb,
 .rn-all-notes__table-body::-webkit-scrollbar-thumb,
 .rn-all-notes .overflow-y-auto::-webkit-scrollbar-thumb,
 .rn-popup:has(#SearchPopup)::-webkit-scrollbar-thumb,
@@ -564,6 +572,8 @@ body,
 [data-test="Beautiful Queue Page"] .rn-queue.queue-beautiful-box :is(.overflow-y-auto, .overflow-auto):not(.queue-beautiful-scroll-surface)::-webkit-scrollbar-thumb:hover,
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer)::-webkit-scrollbar-thumb:hover,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar-thumb:hover,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-thumb:hover,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar-thumb:hover,
 .rn-all-notes__table-body::-webkit-scrollbar-thumb:hover,
 .rn-all-notes .overflow-y-auto::-webkit-scrollbar-thumb:hover,
 .rn-popup:has(#SearchPopup)::-webkit-scrollbar-thumb:hover,
@@ -583,6 +593,10 @@ body,
 .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer)::-webkit-scrollbar-corner,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar-button,
 [data-cy="omnibar"] #search-results__list::-webkit-scrollbar-corner,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-button,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-corner,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar-button,
+[data-test="Exam Scheduler Config"] .overflow-y-auto::-webkit-scrollbar-corner,
 .rn-all-notes__table-body::-webkit-scrollbar-button,
 .rn-all-notes__table-body::-webkit-scrollbar-corner,
 .rn-all-notes .overflow-y-auto::-webkit-scrollbar-button,
@@ -1488,7 +1502,8 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
   padding: 10px 12px !important;
 }
 
-[data-cy="omnibar"] #search-results__list::-webkit-scrollbar-track {
+[data-cy="omnibar"] #search-results__list::-webkit-scrollbar-track,
+[data-cy="omnibar"] .overflow-y-auto::-webkit-scrollbar-track {
   margin-block: 8px !important;
 }
 
@@ -4422,6 +4437,229 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 
 
+/* --- Modal "Create Exam" ([data-test="Choose Exam Source Popup"]) --- */
+
+/* Superfície única em vidro fosco (reaproveita o backdrop-filter e a sombra externa do #PopupContent) */
+[data-test="Choose Exam Source Popup"] {
+  background: var(--modal-bg) !important;
+  border-radius: var(--omnibar-radius) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--popup-border),
+    var(--modal-glass-inner) !important;
+}
+
+/* Container interno único da lista de busca em vidro rebaixado (14px) */
+[data-test="Choose Exam Source Popup"] .rn-clr-border-opaque.rounded-xl {
+  background: rgba(185, 205, 255, 0.025) !important;
+  border: 1px solid rgba(210, 225, 255, 0.12) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Remove a casca e a borda ::before de 22px do omnibar embutido (elimina a borda dupla cruzada) */
+[data-test="Choose Exam Source Popup"] [data-cy="omnibar"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-test="Choose Exam Source Popup"] [data-cy="omnibar"]::before {
+  display: none !important;
+}
+
+/* Barra de busca ("Search documents and folders...") em vidro fosco */
+[data-test="Choose Exam Source Popup"] .rn-omnibar__top-bar {
+  padding: 10px 10px 8px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--omnibar-divider) !important;
+}
+
+[data-test="Choose Exam Source Popup"] .rn-omnibar__input {
+  background-color: var(--all-notes-input-bg) !important;
+  border: 1px solid var(--all-notes-input-border) !important;
+  border-radius: var(--upload-control-radius) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 8px rgba(0, 0, 0, 0.20) !important;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease !important;
+}
+
+[data-test="Choose Exam Source Popup"] .rn-omnibar__input:hover {
+  background-color: rgba(185, 205, 255, 0.08) !important;
+  border-color: rgba(215, 230, 255, 0.24) !important;
+}
+
+[data-test="Choose Exam Source Popup"] .rn-omnibar__input:focus-within {
+  background-color: rgba(130, 170, 255, 0.09) !important;
+  border-color: var(--sidebar-selected-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 3px rgba(130, 170, 255, 0.14) !important;
+}
+
+/* Botões "✓ Select" em pílula de vidro fosco com realce safira no hover */
+[data-test="Exam Scheduler Select Exam Source Button"] {
+  background-color: var(--study-btn-bg) !important;
+  border: 1px solid var(--study-btn-border) !important;
+  border-radius: 999px !important;
+  padding: 0 11px !important;
+  color: var(--text-primary) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 2px 6px rgba(0, 0, 0, 0.24) !important;
+  transition:
+    transform var(--sidebar-press-speed) cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease !important;
+}
+
+[data-test="Exam Scheduler Select Exam Source Button"]:hover {
+  background-color: var(--folder-primary-bg) !important;
+  border-color: var(--folder-primary-border) !important;
+  color: var(--folder-primary-text) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 3px 12px rgba(94, 138, 255, 0.24) !important;
+}
+
+[data-test="Exam Scheduler Select Exam Source Button"]:active {
+  transform: translateY(var(--sidebar-press-y)) scale(var(--header-btn-press-scale)) !important;
+  background-color: var(--folder-primary-active-bg) !important;
+}
+
+/* --- Wizard "Exam Scheduler Config" ([data-test="Exam Scheduler Config"]) --- */
+
+/* Corrige o scrim bg-black/40 (que o dark mode nativo inverte para branco 0.4) ao clicar no X ("Leave exam setup?") */
+[data-test="Exam Scheduler Config"] .fixed.inset-0 {
+  background-color: rgba(6, 8, 16, 0.62) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Restaura e estiliza o card interno "Leave exam setup?" (protegido contra a transparência de .rn-clr-shadow-menu) */
+[data-test="Exam Scheduler Config"] .fixed.inset-0 > .rn-clr-background-primary {
+  background-color: rgba(16, 19, 32, 0.92) !important;
+  backdrop-filter: blur(var(--modal-blur)) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(var(--modal-blur)) saturate(165%) !important;
+  border: 1px solid rgba(215, 228, 255, 0.18) !important;
+  border-radius: var(--modal-radius) !important;
+  box-shadow:
+    var(--modal-glass-inner),
+    var(--modal-shadow) !important;
+}
+
+/* Geometria base e transições de todos os botões dentro do Exam Scheduler Config */
+[data-test="Exam Scheduler Config"] .rn-button:is(
+  .rn-button--primary,
+  .rn-button--Primary,
+  .rn-button--secondary,
+  .rn-button--Secondary,
+  .rn-button--outline,
+  .rn-button--Outline,
+  .rn-button--FlatGray
+):not(.rounded-full) {
+  border-radius: var(--modal-btn-radius) !important;
+  box-sizing: border-box !important;
+  transition:
+    transform var(--sidebar-press-speed) cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease !important;
+}
+
+/* Botões primários ("Get Started", "Keep Editing", "Next", "Save") em vidro azul safira */
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--primary, .rn-button--Primary) {
+  background-color: var(--folder-primary-bg) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  border: 1px solid var(--folder-primary-border) !important;
+  color: var(--folder-primary-text) !important;
+  box-shadow: var(--folder-primary-inner), var(--folder-primary-shadow) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--primary, .rn-button--Primary) > div {
+  color: var(--folder-primary-text) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--primary, .rn-button--Primary):hover {
+  background-color: var(--folder-primary-hover-bg) !important;
+  border-color: var(--folder-primary-hover-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(94, 138, 255, 0.20),
+    var(--folder-primary-hover-shadow) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--primary, .rn-button--Primary):active {
+  transform: translateY(var(--sidebar-press-y)) scale(var(--folder-btn-press-scale)) !important;
+  background-color: var(--folder-primary-active-bg) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    0 1px 6px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Botões secundários / outline no Exam Scheduler Config */
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--secondary, .rn-button--Secondary, .rn-button--outline, .rn-button--Outline) {
+  background-color: var(--folder-btn-bg) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  border: 1px solid var(--folder-btn-border) !important;
+  color: var(--folder-btn-text) !important;
+  box-shadow: var(--folder-btn-inner), var(--folder-btn-shadow) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--secondary, .rn-button--Secondary, .rn-button--outline, .rn-button--Outline):hover {
+  background-color: var(--folder-btn-hover-bg) !important;
+  border-color: var(--folder-btn-hover-border) !important;
+  color: var(--text-primary) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.42) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button:is(.rn-button--secondary, .rn-button--Secondary, .rn-button--outline, .rn-button--Outline):active {
+  transform: translateY(var(--sidebar-press-y)) scale(var(--folder-btn-press-scale)) !important;
+  background-color: var(--folder-btn-active-bg) !important;
+}
+
+/* Botões FlatGray e ação destrutiva "Leave Without Saving" */
+[data-test="Exam Scheduler Config"] .rn-button.rn-button--FlatGray {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  color: rgba(214, 224, 246, 0.78) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button.rn-button--FlatGray:hover {
+  background-color: var(--header-btn-hover-bg) !important;
+  border-color: var(--header-btn-hover-border) !important;
+  color: var(--text-primary) !important;
+  box-shadow: inset 0 1px 0 var(--header-btn-hover-sheen) !important;
+}
+
+[data-test="Exam Scheduler Config"] .rn-button.rn-button--FlatGray:active {
+  transform: translateY(var(--sidebar-press-y)) scale(var(--folder-btn-press-scale)) !important;
+  background-color: var(--header-btn-active-bg) !important;
+}
+
+[data-test="Exam Scheduler Discard Setup Button"]:hover {
+  background-color: rgba(235, 78, 96, 0.16) !important;
+  border-color: rgba(255, 132, 148, 0.36) !important;
+  color: #ffd6dc !important;
+  box-shadow: inset 0 1px 0 rgba(255, 210, 218, 0.18) !important;
+}
+
+[data-test="Exam Scheduler Discard Setup Button"]:active {
+  background-color: rgba(215, 66, 84, 0.24) !important;
+}
+
+
 /* =========================================================
    23. AI TUTOR (.rn-ai-chat-container)
    ========================================================= */
@@ -5508,9 +5746,10 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
-/* --- Botão CTA principal "Reveal Answer" em vidro azul safira luminoso --- */
+/* --- Botão CTA principal "Reveal Answer" (e botões primários da barra inferior) em vidro azul safira luminoso --- */
 
-[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"] {
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"],
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Primary, .rn-button--primary) {
   background: var(--queue-reveal-bg) !important;
   border: 1px solid var(--folder-primary-border) !important;
   border-radius: var(--queue-reveal-radius) !important;
@@ -5523,7 +5762,8 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
     box-shadow 150ms ease !important;
 }
 
-[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:hover {
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:hover,
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Primary, .rn-button--primary):hover {
   background: var(--queue-reveal-hover-bg) !important;
   border-color: var(--folder-primary-hover-border) !important;
   box-shadow:
@@ -5531,7 +5771,8 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
     var(--folder-primary-hover-shadow) !important;
 }
 
-[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:active {
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:active,
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Primary, .rn-button--primary):active {
   transform: translateY(var(--sidebar-press-y)) scale(0.992) !important;
   background: var(--folder-primary-active-bg) !important;
   box-shadow:
@@ -5539,13 +5780,100 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
     0 1px 6px rgba(0, 0, 0, 0.35) !important;
 }
 
+/* --- Botões Outline/divididos da barra inferior ("Reveal Answer" + "Highlight key information [Space]") --- */
+
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Outline, .rn-button--outline, .rn-button--Secondary, .rn-button--secondary) {
+  background: var(--queue-rate-bg) !important;
+  border: 1px solid var(--study-btn-border) !important;
+  border-radius: var(--queue-reveal-radius) !important;
+  color: var(--text-primary) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  transition:
+    transform var(--sidebar-press-speed) cubic-bezier(0.22, 1, 0.36, 1),
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease !important;
+}
+
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Outline, .rn-button--outline, .rn-button--Secondary, .rn-button--secondary):hover {
+  background: var(--folder-btn-hover-bg) !important;
+  border-color: var(--folder-btn-hover-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.34) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test="Queue Highlight Key Information Button"]:hover {
+  background: var(--sidebar-selected-bg) !important;
+  border-color: var(--sidebar-selected-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--sidebar-selected-sheen),
+    0 6px 18px rgba(94, 138, 255, 0.18) !important;
+}
+
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:is(.rn-button--Outline, .rn-button--outline, .rn-button--Secondary, .rn-button--secondary):active {
+  transform: translateY(var(--sidebar-press-y)) scale(0.992) !important;
+  background: var(--study-btn-active-bg) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.42) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test="Queue Highlight Key Information Button"] :is(kbd, .border) {
+  background-color: rgba(185, 205, 255, 0.10) !important;
+  border-color: rgba(210, 225, 255, 0.22) !important;
+  border-radius: 6px !important;
+}
+
+/* --- Opções de múltipla escolha em vidro fosco com estados semânticos --- */
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"] {
+  background-color: rgba(185, 205, 255, 0.035) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition:
+    transform var(--sidebar-press-speed) cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"].border-gray-15 {
+  border-color: rgba(210, 225, 255, 0.14) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"].cursor-pointer:hover {
+  background-color: var(--sidebar-hover-bg) !important;
+  border-color: var(--sidebar-hover-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--sidebar-hover-sheen),
+    0 4px 14px rgba(0, 0, 0, 0.24) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"].cursor-pointer:active {
+  transform: translateY(var(--sidebar-press-y)) scale(0.994) !important;
+  background-color: var(--sidebar-active-bg) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"].border-green-60 {
+  background-color: rgba(52, 211, 153, 0.07) !important;
+  border-color: rgba(110, 231, 183, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(210, 255, 235, 0.14) !important;
+}
+
+[data-test="Beautiful Queue Page"] [data-test^="multiple-choice-option-choice-"]:is(.border-red-60, .border-red-50) {
+  background-color: rgba(248, 113, 113, 0.07) !important;
+  border-color: rgba(252, 165, 165, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 210, 210, 0.14) !important;
+}
+
 /* --- Botões de avaliação (Forgot / Hard / Good / Easy) em vidro fosco com hover semântico --- */
 
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) {
   gap: 10px !important;
 }
 
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons .rn-queue__answer-btn {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn {
   background: var(--queue-rate-bg) !important;
   border: 1px solid var(--queue-rate-border) !important;
   border-radius: var(--queue-rate-radius) !important;
@@ -5559,7 +5887,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
     box-shadow 150ms ease !important;
 }
 
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons .rn-queue__answer-btn:hover {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:hover {
   background: var(--sidebar-hover-bg) !important;
   border-color: var(--sidebar-hover-border) !important;
   box-shadow:
@@ -5568,7 +5896,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 
 /* Forgot — vidro rubi translúcido */
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons .rn-queue__answer-btn--forgotten:hover {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) :is(.rn-queue__answer-btn--forgotten, [data-test="accuracy-button-0"]):hover {
   background: rgba(248, 113, 113, 0.14) !important;
   border-color: rgba(252, 165, 165, 0.42) !important;
   box-shadow:
@@ -5577,7 +5905,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 
 /* Hard — vidro âmbar translúcido */
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons :is(.rn-queue__answer-btn--hard, .rn-queue__answer-btn--partially-recalled):hover {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) :is(.rn-queue__answer-btn--partial, .rn-queue__answer-btn--hard, .rn-queue__answer-btn--partially-recalled, [data-test="accuracy-button-0.5"]):hover {
   background: rgba(251, 191, 36, 0.13) !important;
   border-color: rgba(253, 224, 71, 0.40) !important;
   box-shadow:
@@ -5586,7 +5914,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 
 /* Good — vidro esmeralda translúcido */
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons :is(.rn-queue__answer-btn--with-effort, .rn-queue__answer-btn--recalled, .rn-queue__answer-btn--good):hover {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) :is(.rn-queue__answer-btn--with-effort, .rn-queue__answer-btn--recalled, .rn-queue__answer-btn--good, [data-test="accuracy-button-1"]):hover {
   background: rgba(52, 211, 153, 0.14) !important;
   border-color: rgba(110, 231, 183, 0.42) !important;
   box-shadow:
@@ -5595,7 +5923,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 
 /* Easy — vidro safira translúcido */
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons :is(.rn-queue__answer-btn--immediately, .rn-queue__answer-btn--easy):hover {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) :is(.rn-queue__answer-btn--immediately, .rn-queue__answer-btn--easy, [data-test="accuracy-button-1.5"]):hover {
   background: rgba(96, 165, 250, 0.16) !important;
   border-color: rgba(147, 197, 253, 0.44) !important;
   box-shadow:
@@ -5603,7 +5931,7 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
     0 6px 20px rgba(59, 130, 246, 0.20) !important;
 }
 
-[data-test="Beautiful Queue Page"] .beautiful-queue-accuracy-buttons .rn-queue__answer-btn:active {
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:active {
   transform: translateY(var(--sidebar-press-y)) scale(0.985) !important;
 }
 
